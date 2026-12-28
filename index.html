@@ -79,7 +79,6 @@
       overflow-x: hidden;
     }
 
-    /* Ambient floating petals & hearts */
     @keyframes floatUp {
       0% {
         transform: translateY(105vh) translateX(0) rotate(0deg) scale(0.8);
@@ -178,7 +177,6 @@
       animation: driftCloud 12s ease-in-out infinite;
     }
 
-    /* Envelope Opening Animation */
     .envelope-wrapper {
       perspective: 1100px;
     }
@@ -206,7 +204,6 @@
       z-index: 15;
     }
 
-    /* Paper unfold */
     @keyframes paperUnfold {
       0% { opacity: 0; transform: scaleY(0.86) translateY(16px); }
       100% { opacity: 1; transform: scaleY(1) translateY(0); }
@@ -217,7 +214,6 @@
       animation: paperUnfold 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -232,7 +228,6 @@
       background: #C9828E;
     }
 
-    /* Range slider for audio progress */
     input[type="range"].audio-range {
       -webkit-appearance: none;
       appearance: none;
@@ -263,7 +258,6 @@
       cursor: pointer;
     }
 
-    /* Glass card */
     .glass-card {
       background: rgba(255, 253, 251, 0.86);
       backdrop-filter: blur(12px);
@@ -271,7 +265,6 @@
       border: 1px solid rgba(212, 165, 165, 0.38);
     }
 
-    /* Polaroid frame */
     .polaroid {
       background: #FFFDFB;
       padding: 12px 12px 28px 12px;
@@ -285,14 +278,12 @@
       z-index: 5;
     }
 
-    /* Modal backdrop */
     .modal-backdrop {
       background: rgba(74, 48, 53, 0.42);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
 
-    /* Gold shimmer text */
     .gold-divider {
       height: 1px;
       background: linear-gradient(90deg, transparent 0%, #D4AF37 50%, transparent 100%);
@@ -308,9 +299,7 @@
     <source src="./assets/audio/birthday-song.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- ======================== -->
   <!-- 1. OPENING SCREEN (LOVE LETTER) -->
-  <!-- ======================== -->
   <section
     id="opening-screen"
     class="relative z-10 min-h-screen flex flex-col items-center justify-center px-5 py-10 text-center transition-all duration-700"
@@ -330,10 +319,8 @@
 
       <!-- Interactive Pink Envelope with Gold Wax Seal -->
       <div id="envelope-wrapper" class="envelope-wrapper relative w-72 h-48 sm:w-80 sm:h-52 mx-auto mb-10 cursor-pointer select-none" onclick="openEnvelope()">
-        <!-- Back of Envelope -->
         <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#ECC1C9] to-[#D99DA8] shadow-romantic border border-white/60"></div>
 
-        <!-- Sliding Letter Card Inside -->
         <div class="envelope-letter absolute left-4 right-4 top-4 bottom-4 rounded-xl bg-cream-paper border border-gold/30 shadow-lg flex flex-col items-center justify-center p-4 text-center">
           <p class="font-serif italic text-lg text-dusty-deep">Selamat Ulang Tahun ke-17</p>
           <p class="font-serif text-2xl font-semibold text-dusty-dark mt-0.5">Tiara 💗</p>
@@ -341,7 +328,6 @@
           <p class="text-[11px] text-[#7B5A61]">Membuka kejutan untukmu...</p>
         </div>
 
-        <!-- Envelope Bottom/Side Flaps (SVG) -->
         <svg class="absolute inset-0 w-full h-full z-10 pointer-events-none" viewBox="0 0 320 208" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M0 16C0 7.16344 7.16344 0 16 0L160 112L304 0C312.837 0 320 7.16344 320 16V192C320 200.837 312.837 208 304 208H16C7.16344 208 0 200.837 0 192V16Z" fill="url(#envBody)" fill-opacity="0.96"/>
           <path d="M0 200L160 98L320 200" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"/>
@@ -353,7 +339,6 @@
           </defs>
         </svg>
 
-        <!-- Top Flap -->
         <div class="envelope-flap absolute top-0 left-0 right-0 z-20 pointer-events-none">
           <svg class="w-full h-auto block" viewBox="0 0 320 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M8 2C12 0.5 16 0 20 0H300C304 0 308 0.5 312 2L160 116L8 2Z" fill="url(#flapGrad)" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
@@ -366,13 +351,11 @@
           </svg>
         </div>
 
-        <!-- Gold Wax Seal -->
         <div id="wax-seal" class="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full bg-gradient-to-br from-[#F0D98A] via-[#D4AF37] to-[#B08A1E] shadow-gold flex items-center justify-center border-2 border-[#FFF3C4]/80 transition-all duration-500">
           <span class="text-white text-xl drop-shadow">♥</span>
         </div>
       </div>
 
-      <!-- Open Button -->
       <button
         id="open-letter-btn"
         onclick="openEnvelope()"
@@ -387,12 +370,9 @@
     </div>
   </section>
 
-  <!-- ======================== -->
   <!-- 2. MAIN PAGE (YOUR LITTLE SURPRISES) -->
-  <!-- ======================== -->
   <main id="main-screen" class="hidden relative z-10 min-h-screen pb-32 pt-8 px-4 sm:px-6">
     <div class="max-w-4xl mx-auto">
-      <!-- Header -->
       <header class="text-center mb-8 animate-fade-up">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 border border-dusty/40 text-xs uppercase tracking-[0.22em] text-dusty-dark font-semibold mb-4 shadow-sm">
           <span>✦</span>
@@ -413,7 +393,6 @@
         </p>
       </header>
 
-      <!-- Progress Tracker -->
       <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-card mb-8 max-w-xl mx-auto animate-fade-up">
         <div class="flex items-center justify-between text-sm mb-2.5">
           <span class="font-medium text-dusty-deep flex items-center gap-1.5">
@@ -431,24 +410,15 @@
         </div>
       </div>
 
-      <!-- 10 Interactive Surprise Cards Grid -->
-      <section aria-label="Birthday Surprises" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-5 mb-10">
-        <!-- Cards rendered dynamically by JavaScript -->
-      </section>
+      <section aria-label="Birthday Surprises" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-5 mb-10"></section>
 
-      <!-- ======================== -->
-      <!-- 4. FINAL SECRET — ONE LAST SURPRISE -->
-      <!-- ======================== -->
       <section class="mt-6 mb-10 animate-fade-up">
         <div
           id="final-secret-card"
           class="relative overflow-hidden rounded-3xl p-6 sm:p-8 text-center transition-all duration-700 border"
-        >
-          <!-- Content rendered dynamically by JS based on lock state -->
-        </div>
+        ></div>
       </section>
 
-      <!-- Footer Signature -->
       <footer class="text-center pt-4 pb-6 text-xs text-[#8E6D74]">
         <div class="w-24 gold-divider mx-auto mb-4"></div>
         <p class="font-serif italic text-sm text-dusty-deep">Dibuat dengan penuh cinta untuk Tiara Desi Wahyuni</p>
@@ -457,9 +427,7 @@
     </div>
   </main>
 
-  <!-- ======================== -->
   <!-- PERSISTENT MINI FLOATING AUDIO PLAYER -->
-  <!-- ======================== -->
   <div
     id="mini-player"
     class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md glass-card rounded-2xl px-3.5 py-2.5 shadow-romantic border border-dusty/45 flex items-center gap-3 transition-all duration-500"
@@ -510,9 +478,7 @@
     </button>
   </div>
 
-  <!-- ======================== -->
-  <!-- SURPRISE MODAL / VIEW -->
-  <!-- ======================== -->
+  <!-- SURPRISE MODAL -->
   <div
     id="surprise-modal"
     class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
@@ -522,7 +488,6 @@
       id="modal-container"
       class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-cream-paper border border-dusty/40 shadow-romantic p-5 sm:p-8 animate-fade-up my-auto"
     >
-      <!-- Top Back / Close Bar -->
       <div class="flex items-center justify-between mb-5 sticky top-0 bg-cream-paper/95 backdrop-blur-sm py-1 z-20">
         <button
           onclick="closeModal()"
@@ -541,20 +506,16 @@
         </button>
       </div>
 
-      <!-- Dynamic Surprise Content -->
       <div id="modal-content"></div>
     </div>
   </div>
 
-  <!-- Toast notification (no alert() used) -->
+  <!-- Toast notification -->
   <div
     id="toast"
     class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 bg-dusty-deep text-white text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg"
   ></div>
 
-  <!-- ======================== -->
-  <!-- APPLICATION LOGIC -->
-  <!-- ======================== -->
   <script>
     const STORAGE_KEY = 'tiara_17th_birthday_opened_v1';
 
@@ -666,41 +627,6 @@
       },
     ];
 
-    const LOVE_REASONS = [
-      'Your smile makes my day better.',
-      'You make ordinary moments feel special.',
-      'Your existence means a lot to me.',
-      'I love the little things about you.',
-      'You are special in your own way.',
-    ];
-
-    const OPEN_WHEN_ENVELOPES = [
-      {
-        id: 'miss',
-        label: 'Open when you miss me.',
-        emoji: '💗',
-        message: 'Sayangku, kalau lagi kangen, coba tutup mata sebentar dan tarik napas panjang. Ingat ya, sejauh apa pun jarak kita sekarang, aku selalu di sini mikirin kamu dan nunggu waktu kita ketemu lagi.',
-      },
-      {
-        id: 'sad',
-        label: "Open when you're sad.",
-        emoji: '🤍',
-        message: 'Dek sayang, it is completely okay to have hard days. Kamu nggak harus selalu kuat sendirian. Cerita ke aku kapan pun kamu butuh didengarkan. You are never alone in this.',
-      },
-      {
-        id: 'smile',
-        label: 'Open when you need a smile.',
-        emoji: '🌸',
-        message: 'Just a little reminder: senyum kamu itu salah satu hal paling manis yang pernah aku lihat. I hope reading this gives you a tiny reason to smile today, istriku.',
-      },
-      {
-        id: 'sleep',
-        label: "Open when you can't sleep.",
-        emoji: '🌙',
-        message: 'Istirahat ya sayangku, jangan begadang terlalu malam. Lepasin semua pikiran yang bikin capek hari ini. Goodnight from the boy who is always looking at the same moon as you.',
-      },
-    ];
-
     let openedSet = loadProgress();
     let audioEl = null;
     let isAudioMissing = false;
@@ -708,6 +634,7 @@
     let candlesBlown = false;
     let hugSent = false;
     let secretRevealed = false;
+    let envelopeOpened = false;
 
     function loadProgress() {
       try {
@@ -742,7 +669,6 @@
       }, 2600);
     }
 
-    /* Ambient floating hearts, soft rose petals, and sparkles */
     function initAmbientEffects() {
       const layer = document.getElementById('ambient-layer');
       const items = [
@@ -770,8 +696,6 @@
       });
     }
 
-    /* Opening Screen Envelope Interaction */
-    let envelopeOpened = false;
     function openEnvelope() {
       if (envelopeOpened) return;
       envelopeOpened = true;
@@ -803,7 +727,6 @@
       }, 1550);
     }
 
-    /* Render 10 Surprise Cards */
     function renderCards() {
       const grid = document.querySelector('section[aria-label="Birthday Surprises"]');
       grid.innerHTML = '';
@@ -893,7 +816,6 @@
       }
     }
 
-    /* Open Surprise Modal */
     function openSurprise(id) {
       const wasNew = !openedSet.has(id);
       if (wasNew) {
@@ -960,7 +882,6 @@
       }
     }
 
-    /* Build Individual Surprise Views */
     function buildSurpriseContent(id) {
       switch (id) {
         case 1:
@@ -999,7 +920,7 @@
               <span class="text-3xl">📸</span>
               <h2 class="font-serif text-3xl font-semibold text-dusty-deep mt-2">Kenangan Kita</h2>
               <p class="text-xs sm:text-sm text-[#7B5A61] mt-1 mb-6">
-                Scrapbook kecil kita — masukkan fotomu di folder <code class="bg-blush px-1.5 py-0.5 rounded text-dusty-deep">public/assets/images/</code>
+                Scrapbook kecil kita — masukkan fotomu di folder <code class="bg-blush px-1.5 py-0.5 rounded text-dusty-deep">assets/images/</code>
               </p>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-xl mx-auto pb-2">
@@ -1063,14 +984,12 @@
             <div class="text-center">
               <h2 class="font-serif text-3xl font-semibold text-dusty-deep mb-4">Bulan yang Sama 🌙</h2>
               <div class="relative rounded-3xl overflow-hidden bg-gradient-to-b from-[#1A1633] via-[#2A2248] to-[#52395B] p-8 sm:p-10 text-white shadow-romantic mb-5">
-                <!-- Twinkling stars -->
                 <span class="absolute top-6 left-8 text-xs text-[#FFF3C4]" style="animation: twinkle 3s infinite;">✦</span>
                 <span class="absolute top-12 right-12 text-sm text-white/90" style="animation: twinkle 4s infinite 0.7s;">✦</span>
                 <span class="absolute top-20 left-20 text-[10px] text-[#F9E6EA]" style="animation: twinkle 2.8s infinite 1.2s;">•</span>
                 <span class="absolute bottom-24 right-20 text-xs text-[#FFF3C4]" style="animation: twinkle 3.6s infinite 0.4s;">✦</span>
                 <span class="absolute top-8 left-1/2 text-[10px] text-white/80" style="animation: twinkle 3.2s infinite 1.5s;">•</span>
 
-                <!-- Glowing Moon -->
                 <div class="relative w-28 h-28 mx-auto my-4">
                   <div class="absolute inset-0 rounded-full bg-[#FFF3C4]/25 blur-xl"></div>
                   <svg class="relative w-full h-full drop-shadow-[0_0_24px_rgba(255,243,196,0.7)]" viewBox="0 0 120 120" fill="none">
@@ -1079,7 +998,6 @@
                   </svg>
                 </div>
 
-                <!-- Drifting soft clouds -->
                 <div class="cloud-drift flex justify-center gap-6 opacity-40 -mt-3 mb-4">
                   <div class="w-24 h-6 rounded-full bg-white/50 blur-sm"></div>
                   <div class="w-16 h-5 rounded-full bg-[#F9E6EA]/50 blur-sm mt-2"></div>
@@ -1104,16 +1022,12 @@
               <div id="hug-stage" class="relative w-56 h-44 mx-auto mb-6 rounded-3xl bg-gradient-to-b from-[#FDF0F3] to-[#F9E6EA] border border-dusty/35 flex items-center justify-center overflow-hidden transition-all duration-700 ${
                 hugSent ? 'shadow-gold scale-105' : ''
               }">
-                <!-- Minimalist romantic hugging couple illustration -->
                 <svg class="w-36 h-36 transition-transform duration-700 ${hugSent ? 'scale-110' : ''}" viewBox="0 0 160 150" fill="none">
                   <circle cx="80" cy="78" r="56" fill="${hugSent ? '#F9CFD8' : '#F3DCE2'}" opacity="0.65"/>
-                  <!-- Person 1 -->
                   <circle cx="65" cy="52" r="15" fill="#8E4B5A"/>
                   <path d="M40 120C40 90 54 74 72 74C86 74 96 86 96 120H40Z" fill="#C9828E"/>
-                  <!-- Person 2 -->
                   <circle cx="95" cy="56" r="14" fill="#D4A5A5"/>
                   <path d="M64 120C64 92 76 76 94 76C110 76 120 90 120 120H64Z" fill="#E899A6"/>
-                  <!-- Embracing Arms -->
                   <path d="M55 92C68 102 92 102 105 92" stroke="#FFF9F5" stroke-width="5" stroke-linecap="round"/>
                   <path d="M76 34C76 34 80 28 84 34C88 28 92 34 84 42C76 34 76 34 76 34Z" fill="#D4AF37" opacity="${hugSent ? '1' : '0.4'}"/>
                 </svg>
@@ -1143,23 +1057,17 @@
 
               <div class="relative w-64 h-52 mx-auto mb-5 flex items-end justify-center">
                 <svg class="w-56 h-48" viewBox="0 0 220 180" fill="none">
-                  <!-- Plate -->
                   <ellipse cx="110" cy="158" rx="92" ry="12" fill="#E8D18A" opacity="0.55"/>
-                  <!-- Bottom tier -->
                   <rect x="34" y="106" width="152" height="50" rx="14" fill="#F3CCD4"/>
                   <path d="M34 120C50 132 68 114 86 126C104 138 122 114 140 126C158 138 174 120 186 120V106C186 98 180 96 172 96H48C40 96 34 98 34 106V120Z" fill="#FFF9F5"/>
-                  <!-- Top tier -->
                   <rect x="62" y="64" width="96" height="44" rx="12" fill="#E899A6"/>
                   <path d="M62 76C78 86 92 70 110 80C128 90 144 72 158 76V64C158 58 152 56 146 56H74C68 56 62 58 62 64V76Z" fill="#FFFDFB"/>
-                  <!-- Number 17 badge -->
                   <text x="110" y="140" text-anchor="middle" fill="#8E4B5A" font-family="Playfair Display, serif" font-size="22" font-weight="700">17</text>
 
-                  <!-- Candles -->
                   <rect x="86" y="34" width="8" height="24" rx="3" fill="#D4AF37"/>
                   <rect x="106" y="28" width="8" height="30" rx="3" fill="#C9828E"/>
                   <rect x="126" y="34" width="8" height="24" rx="3" fill="#D4AF37"/>
 
-                  <!-- Flames / Smoke -->
                   ${
                     !candlesBlown
                       ? `
@@ -1228,7 +1136,6 @@
               <h2 class="font-serif text-3xl font-semibold text-dusty-deep mb-1">Lagu Kita 🎵</h2>
               <p class="text-sm font-medium text-dusty-dark mb-6">Tunggal Eka — Denny Caknan</p>
 
-              <!-- Rotating Vinyl Disc -->
               <div class="relative w-44 h-44 mx-auto mb-6">
                 <div
                   id="modal-vinyl"
@@ -1242,7 +1149,6 @@
                 </div>
               </div>
 
-              <!-- Controls -->
               <div class="max-w-sm mx-auto bg-blush/60 rounded-2xl p-4 border border-dusty/35">
                 <input
                   id="modal-progress"
@@ -1278,7 +1184,7 @@
               </div>
 
               <p class="mt-4 text-[11px] text-[#8E6D74]">
-                Letakkan file MP3 kamu di <code class="bg-blush px-1.5 py-0.5 rounded text-dusty-deep">public/assets/audio/birthday-song.mp3</code>
+                Letakkan file MP3 kamu di <code class="bg-blush px-1.5 py-0.5 rounded text-dusty-deep">assets/audio/birthday-song.mp3</code>
               </p>
             </div>
           `;
@@ -1366,22 +1272,6 @@
       }
     }
 
-    function triggerHug() {
-      hugSent = true;
-      const content = document.getElementById('modal-content');
-      content.innerHTML = buildSurpriseContent(5);
-      showToast('Sending you the warmest hug! 🫂💗');
-    }
-
-    function blowCandles() {
-      candlesBlown = !candlesBlown;
-      const content = document.getElementById('modal-content');
-      content.innerHTML = buildSurpriseContent(6);
-      if (candlesBlown) {
-        showToast('Happy 17th Birthday, Tiara! Make a wish 🎂');
-      }
-    }
-
     function toggleMiniEnv(id) {
       const body = document.getElementById(`env-body-${id}`);
       const arrow = document.getElementById(`env-arrow-${id}`);
@@ -1401,9 +1291,6 @@
       content.innerHTML = buildSurpriseContent(10);
     }
 
-    /* ======================== */
-    /* PERSISTENT AUDIO PLAYER */
-    /* ======================== */
     function formatTime(sec) {
       if (!sec || isNaN(sec)) return '0:00';
       const m = Math.floor(sec / 60);
@@ -1438,7 +1325,7 @@
             updateAudioUI();
           })
           .catch(() => {
-            showToast('Tambahkan file birthday-song.mp3 di public/assets/audio/ untuk memutar lagu 🎵');
+            showToast('Tambahkan file birthday-song.mp3 di assets/audio/ untuk memutar lagu 🎵');
           });
       } else {
         audioEl.pause();
@@ -1463,7 +1350,6 @@
       const dur = audioEl && audioEl.duration ? audioEl.duration : 0;
       const pct = dur ? (cur / dur) * 100 : 0;
 
-      // Mini player
       document.getElementById('mini-time').textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
       document.getElementById('mini-progress').value = pct;
       document.getElementById('mini-play-icon').classList.toggle('hidden', isPlaying);
@@ -1471,7 +1357,6 @@
       document.getElementById('mini-vol-on').classList.toggle('hidden', audioEl.muted);
       document.getElementById('mini-vol-off').classList.toggle('hidden', !audioEl.muted);
 
-      // Modal player (if open)
       syncSongModalUI();
     }
 
